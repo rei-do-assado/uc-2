@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Final | O Rei do Sabor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div id="app-nav"></div>
+  <header class="page-hero">
+    <div class="container">
+      <span class="badge-soft mb-3">Fechamento da unidade curricular</span>
+      <h1>Dashboard final</h1>
+      <p>Visão consolidada de compras, custos, criticidade, fornecedores, modalidades e economia simulada para apresentação técnica.</p>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="app-card p-4 mb-4">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-3">
+            <label class="form-label">Mês</label>
+            <select id="dashMes" class="form-select filtro-dashboard select-mes-dashboard">
+              <option value="">Todos os meses</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Trimestre</label>
+            <select id="dashTrimestre" class="form-select filtro-dashboard">
+              <option value="">Ano completo</option>
+              <option value="0">1º trimestre</option>
+              <option value="1">2º trimestre</option>
+              <option value="2">3º trimestre</option>
+              <option value="3">4º trimestre</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">SKU</label>
+            <select id="dashSku" class="form-select filtro-dashboard select-sku-dashboard">
+              <option value="">Todos os SKUs</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-outline-dark w-100" onclick="window.print()">Imprimir análise</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-3"><div class="metric-card"><strong>Total estimado de compras do período</strong><div id="totalCompras" class="metric-value fs-3"></div></div></div>
+        <div class="col-md-3"><div class="metric-card"><strong>Itens abaixo do ponto de pedido</strong><div id="itensAbaixo" class="metric-value"></div></div></div>
+        <div class="col-md-3"><div class="metric-card"><strong>Economia simulada no período</strong><div id="economiaNegociacao" class="metric-value fs-3"></div></div></div>
+        <div class="col-md-3"><div class="metric-card"><strong>Fornecedor mais bem avaliado</strong><div id="melhorFornecedor" class="h4 mt-3"></div></div></div>
+      </div>
+
+      <ul class="nav nav-tabs" id="dashboardTabs" role="tablist">
+        <li class="nav-item" role="presentation"><button class="nav-link active" id="geral-tab" data-bs-toggle="tab" data-bs-target="#abaGeral" type="button" role="tab">Visão geral</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="demanda-tab" data-bs-toggle="tab" data-bs-target="#abaDemanda" type="button" role="tab">Demandas por SKU</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="fornecedor-tab" data-bs-toggle="tab" data-bs-target="#abaFornecedor" type="button" role="tab">Avaliação de fornecedores</button></li>
+      </ul>
+
+      <div class="tab-content pt-4">
+        <section class="tab-pane fade show active" id="abaGeral" role="tabpanel" aria-labelledby="geral-tab">
+          <div class="row g-4">
+            <div class="col-lg-6"><div class="chart-box"><h2 class="h5">Demanda mensal por SKU</h2><canvas id="graficoDemanda"></canvas></div></div>
+            <div class="col-lg-6"><div class="chart-box"><h2 class="h5">Custo de compras por categoria</h2><canvas id="graficoCategorias"></canvas></div></div>
+            <div class="col-lg-6"><div class="chart-box"><h2 class="h5">Ranking de fornecedores</h2><canvas id="graficoFornecedores"></canvas></div></div>
+            <div class="col-lg-6"><div class="chart-box"><h2 class="h5">Risco de ruptura por produto</h2><canvas id="graficoRisco"></canvas></div></div>
+            <div class="col-lg-6"><div class="chart-box"><h2 class="h5">Modalidades recomendadas</h2><canvas id="graficoModalidades"></canvas></div></div>
+            <div class="col-lg-6"><div class="chart-box"><h2 class="h5">Economia obtida por negociação</h2><canvas id="graficoEconomia"></canvas></div></div>
+          </div>
+        </section>
+
+        <section class="tab-pane fade" id="abaDemanda" role="tabpanel" aria-labelledby="demanda-tab">
+          <div class="app-card p-4 mb-4">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-3"><label class="form-label">Mês</label><select id="demandaMes" class="form-select filtro-dashboard select-mes-dashboard"><option value="">Todos</option></select></div>
+              <div class="col-md-3"><label class="form-label">Trimestre</label><select id="demandaTrimestre" class="form-select filtro-dashboard"><option value="">Ano completo</option><option value="0">1º trimestre</option><option value="1">2º trimestre</option><option value="2">3º trimestre</option><option value="3">4º trimestre</option></select></div>
+              <div class="col-md-6"><label class="form-label">SKU</label><select id="demandaSku" class="form-select filtro-dashboard select-sku-dashboard"><option value="">Todos os SKUs</option></select></div>
+            </div>
+          </div>
+          <div class="chart-box"><h2 class="h5">Análise de demandas por SKU</h2><canvas id="graficoAnaliseDemanda"></canvas><p id="textoAnaliseDemanda" class="mt-3 mb-0"></p></div>
+        </section>
+
+        <section class="tab-pane fade" id="abaFornecedor" role="tabpanel" aria-labelledby="fornecedor-tab">
+          <div class="app-card p-4 mb-4">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-3"><label class="form-label">Mês</label><select id="fornecedorMes" class="form-select filtro-dashboard select-mes-dashboard"><option value="">Todos</option></select></div>
+              <div class="col-md-3"><label class="form-label">Trimestre</label><select id="fornecedorTrimestre" class="form-select filtro-dashboard"><option value="">Ano completo</option><option value="0">1º trimestre</option><option value="1">2º trimestre</option><option value="2">3º trimestre</option><option value="3">4º trimestre</option></select></div>
+              <div class="col-md-6"><label class="form-label">Segmento de fornecimento</label><select id="dashSegmentoFornecedor" class="form-select filtro-dashboard"><option value="">Todos os segmentos</option></select></div>
+            </div>
+          </div>
+          <div class="chart-box"><h2 class="h5">Simulação de avaliação de fornecedores</h2><canvas id="graficoAvaliacaoFornecedor"></canvas><p id="textoAnaliseFornecedor" class="mt-3 mb-0"></p></div>
+        </section>
+      </div>
+
+      <div class="d-flex justify-content-between gap-3 mt-5 mb-3"><h2 class="section-title">Itens críticos</h2></div>
+      <div class="table-responsive print-area"><table class="table"><thead><tr><th>SKU</th><th>Produto</th><th>Estoque atual</th><th>Ponto pedido</th><th>Modalidade</th></tr></thead><tbody id="tabelaCriticos"></tbody></table></div>
+      <div class="quiz-box mt-4"><h3 class="h5">Pergunta reflexiva</h3><p class="mb-0">Quais indicadores do dashboard deveriam ser acompanhados diariamente em uma operação de alimentos prontos?</p></div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/app.js"></script>
+  <script>iniciarDashboard();</script>
+</body>
+</html>

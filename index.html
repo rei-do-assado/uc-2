@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O Rei do Sabor | Compras, Fornecedores e Ressuprimento</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app-nav"></div>
+  <header class="hero">
+    <div class="container">
+      <span class="badge-soft mb-3">Logística aplicada ao food service</span>
+      <h1 class="display-4">O Rei do Sabor | Compras, Fornecedores e Ressuprimento</h1>
+      <p class="lead">Ferramenta logística interativa para análise de compras e abastecimento em operações de alimentos prontos para consumo.</p>
+      <p>Empresa simulada de Guarulhos/SP especializada em frangos assados, cortes assados e produtos prontos para consumidores pessoa física e jurídica, com alta sensibilidade a validade, temperatura, sazonalidade e confiabilidade de fornecedores.</p>
+      <a class="btn btn-gold btn-lg mt-2" href="pages/dashboard.html">Abrir dashboard final</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-6 col-lg-2 fade-in"><div class="metric-card"><div class="metric-value" data-counter="12">0</div><strong>SKUs monitorados</strong></div></div>
+          <div class="col-6 col-lg-2 fade-in"><div class="metric-card"><div class="metric-value" data-counter="8">0</div><strong>Fornecedores cadastrados</strong></div></div>
+          <div class="col-6 col-lg-2 fade-in"><div class="metric-card"><div class="metric-value" data-counter="2">0</div><strong>Simulações de ressuprimento</strong></div></div>
+          <div class="col-6 col-lg-2 fade-in"><div class="metric-card"><div class="metric-value" data-counter="6">0</div><strong>Modalidades analisadas</strong></div></div>
+          <div class="col-6 col-lg-2 fade-in"><div class="metric-card"><div class="metric-value" data-counter="1">0</div><strong>Fluxograma completo</strong></div></div>
+          <div class="col-6 col-lg-2 fade-in"><div class="metric-card"><div class="metric-value" data-counter="1">0</div><strong>Checklist profissional</strong></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pt-0">
+      <div class="container">
+        <span class="section-kicker">Módulos da ferramenta</span>
+        <h2 class="section-title">Escolha um tópico para apresentar</h2>
+        <div class="row g-4 mt-1">
+          <div class="col-md-6 col-xl-3 fade-in"><a class="module-card d-block h-100 p-4 text-decoration-none" href="pages/fluxograma.html"><h3 class="h5">Fluxograma de compras</h3><p>20 etapas com explicação, riscos e aplicação prática.</p></a></div>
+          <div class="col-md-6 col-xl-3 fade-in"><a class="module-card d-block h-100 p-4 text-decoration-none" href="pages/necessidades.html"><h3 class="h5">Necessidades de compras</h3><p>Cálculo de ponto de pedido, cobertura e quantidade a comprar.</p></a></div>
+          <div class="col-md-6 col-xl-3 fade-in"><a class="module-card d-block h-100 p-4 text-decoration-none" href="pages/modalidades.html"><h3 class="h5">Modalidades de compras</h3><p>Comparação entre compra programada, emergencial, contrato e spot.</p></a></div>
+          <div class="col-md-6 col-xl-3 fade-in"><a class="module-card d-block h-100 p-4 text-decoration-none" href="pages/fornecedores.html"><h3 class="h5">Cadastro de fornecedores</h3><p>Ficha simulada, filtros e checklist ponderado de avaliação.</p></a></div>
+          <div class="col-md-6 col-xl-3 fade-in"><a class="module-card d-block h-100 p-4 text-decoration-none" href="pages/negociacao.html"><h3 class="h5">Negociação</h3><p>Técnicas profissionais e simulações de economia.</p></a></div>
+          <div class="col-md-6 col-xl-3 fade-in"><a class="module-card d-block h-100 p-4 text-decoration-none" href="pages/ressuprimento.html"><h3 class="h5">Ressuprimento</h3><p>Reposição contínua, periódica e cálculo de compra.</p></a></div>
+          <div class="col-md-6 col-xl-3 fade-in"><a class="module-card d-block h-100 p-4 text-decoration-none" href="pages/dashboard.html"><h3 class="h5">Dashboard final</h3><p>Gráficos consolidados para fechamento da unidade curricular.</p></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="app-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+  <script>iniciarHome();</script>
+</body>
+</html>
